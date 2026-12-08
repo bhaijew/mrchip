@@ -485,11 +485,15 @@ export default function PublicMenuWebsitePage() {
           <img
             src="/banners/chatpata-fries-desktop.jpg"
             alt="Mr Chips Chatpata Flavour Fries — Start Price Rs. 200"
+            fetchPriority="high"
+            decoding="async"
             className="hidden w-full h-auto sm:block"
           />
           <img
             src="/banners/chatpata-fries-mobile.jpg"
             alt="Mr Chips Chatpata Flavour Fries — Start Price Rs. 200"
+            fetchPriority="high"
+            decoding="async"
             className="block w-full h-auto sm:hidden"
           />
         </button>
@@ -561,12 +565,16 @@ export default function PublicMenuWebsitePage() {
                           <img
                             src={p.image_url}
                             alt={p.name}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover transition group-hover:scale-105"
                           />
                         ) : (
                           <img
                             src="/logo.png"
                             alt={p.name}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover opacity-85"
                           />
                         )}
