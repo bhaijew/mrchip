@@ -1,0 +1,23 @@
+# Dependencies & Build Outputs
+node_modules/
+.next/
+out/
+dist/
+build/
+.dart_tool/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.iml
+.idea/
+
+# Local Environment & Secrets
+.env
+.env.local
+.env.*.local
+mobile-pos/android/local.properties
+
+# OS / Misc
+.DS_Store
+Thumbs.db
