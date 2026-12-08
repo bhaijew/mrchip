@@ -18,6 +18,8 @@ import {
   MessageCircle,
   CupSoda,
   Utensils,
+  LayoutGrid,
+  Drumstick,
 } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
 
@@ -72,6 +74,45 @@ function toWhatsappPhone(raw: string): string {
 function CategoryIcon({ name, active }: { name: string; active: boolean }) {
   const lower = name.toLowerCase();
   const cls = `h-5 w-5 ${active ? "text-[#E31837]" : "text-slate-400"}`;
+  if (lower.includes("fries") || lower.includes("chip")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={cls}
+      >
+        <path d="M6 10l1.5 10h9L18 10" />
+        <path d="M5 10h14" />
+        <path d="M8 10V5" />
+        <path d="M11 10V3" />
+        <path d="M14 10V4" />
+        <path d="M16.5 10V6" />
+      </svg>
+    );
+  }
+  if (lower.includes("chicken") || lower.includes("nugget") || lower.includes("strip")) {
+    return <Drumstick className={cls} />;
+  }
+  if (lower.includes("samosa") || lower.includes("bite") || lower.includes("snack")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={cls}
+      >
+        <path d="M12 4L4 19h16L12 4z" />
+        <path d="M9.5 14.5c1.5 1 3.5 1 5 0" />
+      </svg>
+    );
+  }
   if (lower.includes("deal") || lower.includes("combo") || lower.includes("box")) {
     return <Flame className={cls} />;
   }
@@ -511,7 +552,7 @@ export default function PublicMenuWebsitePage() {
                 : "border-transparent text-slate-500 hover:text-slate-900"
             }`}
           >
-            <Pizza className={`h-5 w-5 ${activeCat === "all" ? "text-[#E31837]" : "text-slate-400"}`} />
+            <LayoutGrid className={`h-5 w-5 ${activeCat === "all" ? "text-[#E31837]" : "text-slate-400"}`} />
             ALL MENU
           </button>
           {categories.map((c) => {
