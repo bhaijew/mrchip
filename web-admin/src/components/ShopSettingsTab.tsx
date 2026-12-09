@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Save, Printer, CheckCircle2 } from "lucide-react";
+import { Save, Printer, CheckCircle2, KeyRound } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
 import type { Shop } from "@/lib/types";
 
@@ -23,6 +23,35 @@ export function ShopSettingsTab({
   const [pinLockEnabled, setPinLockEnabled] = useState(shop.pin_lock_enabled !== false);
   const [saving, setSaving] = useState(false);
   const [savedOk, setSavedOk] = useState(false);
+
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [pwSaving, setPwSaving] = useState(false);
+  const [pwMsg, setPwMsg] = useState<{ type: "err" | "ok"; text: string } | null>(null);
+
+  async function handleChangePassword(e: React.FormEvent) {
+    e.preventDefault();
+    setPwMsg(null);
+    if (newPassword.length < 6) {
+      setPwMsg({ type: "err", text: "Password must be at least 6 characters." });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwMsg({ type: "err", text: "Passwords do not match." });
+      return;
+    }
+    setPwSaving(true);
+    const { error } = await getSupabase().auth.updateUser({ password: newPassword });
+    setPwSaving(false);
+    if (error) {
+      setPwMsg({ type: "err", text: error.message });
+      return;
+    }
+    setNewPassword("");
+    setConfirmPassword("");
+    setPwMsg({ type: "ok", text: "Admin password updated successfully!" });
+    setTimeout(() => setPwMsg(null), 4000);
+  }
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
@@ -209,7 +238,7 @@ export function ShopSettingsTab({
         </div>
       </form>
 
-      <div className="lg:col-span-5">
+      <div className="space-y-6 lg:col-span-5">
         <div className="rounded-[5px] border border-slate-200 bg-white p-6 shadow-xs">
           <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500">
             <Printer className="h-4 w-4 text-slate-700" />
@@ -248,6 +277,66 @@ export function ShopSettingsTab({
             <p className="text-center text-[11px]">{footerText || "Thank you!"}</p>
           </div>
         </div>
+
+        <form
+          onSubmit={handleChangePassword}
+          className="space-y-4 rounded-[5px] border border-slate-200 bg-white p-6 shadow-xs"
+        >
+          <div className="flex items-center gap-2">
+            <KeyRound className="h-4 w-4 text-orange-600" />
+            <h3 className="text-sm font-bold text-slate-900">Change Admin Password</h3>
+          </div>
+          <p className="text-xs text-slate-500">
+            Update your web admin login password. Minimum 6 characters required.
+          </p>
+          <div>
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+              New Password
+            </label>
+            <input
+              type="password"
+              required
+              minLength={6}
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="Min 6 characters"
+              className="w-full rounded-[5px] border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500"
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Confirm New Password
+            </label>
+            <input
+              type="password"
+              required
+              minLength={6}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Re-enter new password"
+              className="w-full rounded-[5px] border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500"
+            />
+          </div>
+          {pwMsg && (
+            <div
+              className={`rounded-[5px] px-3.5 py-2 text-xs font-semibold ${
+                pwMsg.type === "err"
+                  ? "border border-red-200 bg-red-50 text-red-700"
+                  : "border border-emerald-200 bg-emerald-50 text-emerald-700"
+              }`}
+            >
+              {pwMsg.text}
+            </div>
+          )}
+          <button
+            type="submit"
+            disabled={pwSaving}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-[5px] bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+          >
+            <KeyRound className="h-4 w-4" />
+            {pwSaving ? "Updating..." : "Update Admin Password"}
+          </button>
+        </form>
       </div>
     </div>
   );

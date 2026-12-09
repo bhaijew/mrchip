@@ -5,7 +5,6 @@ import { Pizza, Lock, Mail, AlertCircle, ShieldCheck } from "lucide-react";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 
 export function LoginView({ onSuccess }: { onSuccess: () => void }) {
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -25,22 +24,9 @@ export function LoginView({ onSuccess }: { onSuccess: () => void }) {
     const supabase = getSupabase();
 
     try {
-      if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        onSuccess();
-      } else {
-        const { data, error } = await supabase.auth.signUp({ email, password });
-        if (error) throw error;
-        if (data.session) {
-          onSuccess();
-        } else {
-          setMessage({
-            type: "ok",
-            text: "Account created! Check your email to confirm (or sign in once confirmed).",
-          });
-        }
-      }
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      onSuccess();
     } catch (err: unknown) {
       setMessage({
         type: "err",
@@ -74,21 +60,8 @@ export function LoginView({ onSuccess }: { onSuccess: () => void }) {
           </div>
         )}
 
-        <div className="mb-6 grid grid-cols-2 rounded-[5px] bg-slate-100 p-1 text-xs font-bold">
-          <button
-            type="button"
-            onClick={() => { setMode("signin"); setMessage(null); }}
-            className={`rounded-[5px] py-2.5 transition ${mode === "signin" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500 hover:text-slate-900"}`}
-          >
-            Owner Sign In
-          </button>
-          <button
-            type="button"
-            onClick={() => { setMode("signup"); setMessage(null); }}
-            className={`rounded-[5px] py-2.5 transition ${mode === "signup" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500 hover:text-slate-900"}`}
-          >
-            Create Account
-          </button>
+        <div className="mb-5 border-b border-slate-100 pb-3">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-orange-600">Owner Sign In</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -140,7 +113,7 @@ export function LoginView({ onSuccess }: { onSuccess: () => void }) {
             disabled={loading}
             className="w-full rounded-[5px] bg-orange-600 py-3 text-sm font-extrabold text-white shadow-sm shadow-orange-600/20 transition hover:bg-orange-700 disabled:opacity-50"
           >
-            {loading ? "Please wait..." : mode === "signin" ? "Sign In to Pizza Admin" : "Create Owner Account"}
+            {loading ? "Please wait..." : "Sign In to Admin Panel"}
           </button>
         </form>
 
