@@ -577,7 +577,7 @@ export default function PublicMenuWebsitePage() {
       </div>
 
       {/* 4. Domino's-Style Product Cards Grid */}
-      <main className="mx-auto max-w-6xl space-y-8 px-4 py-6 pb-24">
+      <main className="mx-auto max-w-6xl space-y-8 px-4 py-6 pb-8">
         {groupedSections.length === 0 ? (
           <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
             <p className="text-sm font-bold text-slate-600">No menu items found.</p>
@@ -648,6 +648,12 @@ export default function PublicMenuWebsitePage() {
           ))
         )}
       </main>
+
+      <footer className="border-t border-slate-200/80 bg-white/70 py-5 pb-24 text-center">
+        <p className="text-xs font-semibold tracking-wide text-slate-500">
+          Powered by <span className="font-black text-slate-800">Solewhat</span>
+        </p>
+      </footer>
 
       {/* 5. Domino's-Style Mobile-Responsive Product Detail & Size Modal */}
       {modalProduct && (
