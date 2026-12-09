@@ -588,7 +588,7 @@ export default function PublicMenuWebsitePage() {
               <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-slate-900 sm:text-base">
                 {cat.name}
               </h2>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {items.map((p) => {
                   const minPrice =
                     Array.isArray(p.variants) && p.variants.length > 0
@@ -599,9 +599,9 @@ export default function PublicMenuWebsitePage() {
                       key={p.id}
                       type="button"
                       onClick={() => openProductModal(p)}
-                      className="group flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#006491]/40 hover:shadow-md sm:gap-4 sm:p-4"
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#006491]/40 hover:shadow-md"
                     >
-                      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-slate-50 sm:h-24 sm:w-24">
+                      <div className="aspect-square w-full overflow-hidden bg-slate-50">
                         {p.image_url ? (
                           <img
                             src={p.image_url}
@@ -620,21 +620,21 @@ export default function PublicMenuWebsitePage() {
                           />
                         )}
                       </div>
-                      <div className="flex min-w-0 flex-1 flex-col justify-between">
+                      <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-3.5">
                         <div>
-                          <h3 className="truncate text-sm font-black uppercase tracking-tight text-slate-900">
+                          <h3 className="line-clamp-2 text-xs font-black uppercase tracking-tight text-slate-900 sm:text-sm">
                             {p.name}
                           </h3>
-                          <p className="mt-1 line-clamp-2 text-xs text-slate-500">
+                          <p className="mt-1 hidden line-clamp-2 text-xs text-slate-500 sm:block">
                             {p.description || "Freshly prepared to order."}
                           </p>
                         </div>
-                        <div className="mt-2 flex items-center justify-between">
-                          <span className="text-sm font-black text-[#DC2626]">
+                        <div className="mt-2 flex items-center justify-between gap-1">
+                          <span className="text-xs font-black text-[#DC2626] sm:text-sm">
                             {currency} {minPrice.toLocaleString()}
                           </span>
                           {Array.isArray(p.variants) && p.variants.length > 0 && (
-                            <span className="rounded-full bg-[#FEF08A] px-2 py-0.5 text-[10px] font-extrabold text-zinc-900">
+                            <span className="rounded-md bg-[#FEF08A] px-1.5 py-0.5 text-[10px] font-extrabold text-zinc-900">
                               {p.variants.length} Sizes
                             </span>
                           )}
@@ -673,7 +673,7 @@ export default function PublicMenuWebsitePage() {
               <img
                 src={modalProduct.image_url || "/logo.png"}
                 alt={modalProduct.name}
-                className="h-36 w-36 rounded-full object-cover shadow-md sm:h-48 sm:w-48 md:h-64 md:w-64"
+                className="aspect-square w-48 rounded-xl object-cover shadow-md sm:w-56 md:w-full md:max-w-[260px]"
               />
             </div>
 
