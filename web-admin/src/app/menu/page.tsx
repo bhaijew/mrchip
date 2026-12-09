@@ -20,8 +20,6 @@ import {
   Utensils,
   LayoutGrid,
   Drumstick,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
 
@@ -72,30 +70,6 @@ function toWhatsappPhone(raw: string): string {
   if (digits.startsWith("0") && digits.length >= 10) return `92${digits.slice(1)}`;
   return digits;
 }
-
-const HERO_BANNERS = [
-  {
-    id: "fries",
-    desktop: "/banners/chatpata-fries-desktop.jpg",
-    mobile: "/banners/chatpata-fries-mobile.jpg",
-    alt: "Mr Chips Chatpata Flavour Fries — Start Price Rs. 200",
-    match: ["chatpata", "fries", "chips"],
-  },
-  {
-    id: "chicken",
-    desktop: "/banners/chicken-specials-desktop.jpg",
-    mobile: "/banners/chicken-specials-mobile.jpg",
-    alt: "Mr Chips Chicken Specials — Strips, Nuggets & Donuts — Start Price Rs. 300",
-    match: ["chicken strips", "chicken", "nuggets"],
-  },
-  {
-    id: "samosa",
-    desktop: "/banners/samosa-bites-desktop.jpg",
-    mobile: "/banners/samosa-bites-mobile.jpg",
-    alt: "Mr Chips Samosa Bites — Crispy Chicken & Beef — Start Price Rs. 270",
-    match: ["samosa"],
-  },
-];
 
 function CategoryIcon({ name, active }: { name: string; active: boolean }) {
   const lower = name.toLowerCase();
@@ -160,14 +134,6 @@ export default function PublicMenuWebsitePage() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [storeInfoOpen, setStoreInfoOpen] = useState(false);
-  const [bannerIdx, setBannerIdx] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setBannerIdx((prev) => (prev + 1) % HERO_BANNERS.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, []);
 
   // Domino's Product Detail Modal State
   const [modalProduct, setModalProduct] = useState<PublicProduct | null>(null);
@@ -539,77 +505,39 @@ export default function PublicMenuWebsitePage() {
         )}
       </header>
 
-      {/* 2. Full-Width Edge-to-Edge Auto-Scrolling Hero Ad Banner Carousel */}
-      <section className="relative w-full overflow-hidden bg-[#991B1B]">
-        <div
-          className="flex transition-transform duration-700 ease-out"
-          style={{ transform: `translateX(-${bannerIdx * 100}%)` }}
-        >
-          {HERO_BANNERS.map((b, idx) => (
-            <button
-              key={b.id}
-              type="button"
-              onClick={() => {
-                const target =
-                  products.find((p) =>
-                    b.match.some((kw) => p.name.toLowerCase().includes(kw))
-                  ) || featuredProduct;
-                if (target) openProductModal(target);
-              }}
-              className="block w-full shrink-0"
-            >
-              <img
-                src={b.desktop}
-                alt={b.alt}
-                fetchPriority={idx === 0 ? "high" : "auto"}
-                decoding="async"
-                className="hidden w-full h-auto sm:block"
-              />
-              <img
-                src={b.mobile}
-                alt={b.alt}
-                fetchPriority={idx === 0 ? "high" : "auto"}
-                decoding="async"
-                className="block w-full h-auto sm:hidden"
-              />
-            </button>
-          ))}
-        </div>
-
-        {/* Prev / Next Arrows */}
+      {/* 2. Full-Width Edge-to-Edge Hero Ad Banner (Zero Black Bars, Proper Aspect Ratio) */}
+      <section className="w-full overflow-hidden bg-[#991B1B]">
         <button
           type="button"
-          aria-label="Previous banner"
-          onClick={() =>
-            setBannerIdx((prev) => (prev - 1 + HERO_BANNERS.length) % HERO_BANNERS.length)
-          }
-          className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/40 p-1.5 text-white backdrop-blur-xs transition hover:bg-black/65 sm:left-4 sm:p-2"
+          onClick={() => {
+            const fries = products.find(
+              (p) =>
+                p.name.toLowerCase().includes("fries") ||
+                p.name.toLowerCase().includes("chips")
+            );
+            if (fries) {
+              openProductModal(fries);
+            } else if (featuredProduct) {
+              openProductModal(featuredProduct);
+            }
+          }}
+          className="block w-full"
         >
-          <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
+          <img
+            src="/banners/chatpata-fries-desktop.jpg"
+            alt="Mr Chips Chatpata Flavour Fries — Start Price Rs. 200"
+            fetchPriority="high"
+            decoding="async"
+            className="hidden w-full h-auto sm:block"
+          />
+          <img
+            src="/banners/chatpata-fries-mobile.jpg"
+            alt="Mr Chips Chatpata Flavour Fries — Start Price Rs. 200"
+            fetchPriority="high"
+            decoding="async"
+            className="block w-full h-auto sm:hidden"
+          />
         </button>
-        <button
-          type="button"
-          aria-label="Next banner"
-          onClick={() => setBannerIdx((prev) => (prev + 1) % HERO_BANNERS.length)}
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/40 p-1.5 text-white backdrop-blur-xs transition hover:bg-black/65 sm:right-4 sm:p-2"
-        >
-          <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
-        </button>
-
-        {/* Dot Indicators */}
-        <div className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-1 backdrop-blur-xs">
-          {HERO_BANNERS.map((b, idx) => (
-            <button
-              key={b.id}
-              type="button"
-              aria-label={`Go to banner ${idx + 1}`}
-              onClick={() => setBannerIdx(idx)}
-              className={`h-2 rounded-full transition-all ${
-                bannerIdx === idx ? "w-5 bg-[#FEF08A]" : "w-2 bg-white/60 hover:bg-white"
-              }`}
-            />
-          ))}
-        </div>
       </section>
 
       {/* 3. Domino's-Style Horizontal Category Bar */}
